@@ -33,13 +33,13 @@ var PROVIDED_EXAMPLE_INPUT_LINES = []string{
 
 func TestSolveFirstPartWithProvidedExample(t *testing.T) {
 	var fileContent = simulateFileContent(PROVIDED_EXAMPLE_INPUT_LINES)
-	assert.Equal(t, 76*57*43, MostCommonIdsProduct(fileContent))
+	assert.Equal(t, 76*57*43, ThreeMostCommonIdsProduct(fileContent))
 }
 
 func TestSolveFirstPartWithFile(t *testing.T) {
 	t.Skip("WIP")
 	var fileContent = readFileContent()
-	assert.Equal(t, -1, MostCommonIdsProduct(fileContent))
+	assert.Equal(t, -1, ThreeMostCommonIdsProduct(fileContent))
 }
 
 func simulateFileContent(inputLines []string) string {
