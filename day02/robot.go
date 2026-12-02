@@ -29,7 +29,7 @@ func (this Robot) TotalDistance() int {
 
 	distance := 0
 	for _, step := range this.program {
-		if(position > step) {
+		if(position >= step) {
 			distance += (6 - position)
 		} 
 

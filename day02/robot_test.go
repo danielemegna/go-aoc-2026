@@ -11,9 +11,7 @@ func TestRobotWithEmptyProgram(t *testing.T) {
 }
 
 func TestRobotWithShortPrograms(t *testing.T) {
-	robot := BuildRobotWithProgram("r")
-	assert.Equal(t, 0, robot.TotalDistance());
-	robot = BuildRobotWithProgram("o")
+	robot := BuildRobotWithProgram("o")
 	assert.Equal(t, 1, robot.TotalDistance());
 	robot = BuildRobotWithProgram("y")
 	assert.Equal(t, 2, robot.TotalDistance());
@@ -21,6 +19,8 @@ func TestRobotWithShortPrograms(t *testing.T) {
 	assert.Equal(t, 4, robot.TotalDistance());
 	robot = BuildRobotWithProgram("v")
 	assert.Equal(t, 5, robot.TotalDistance());
+	robot = BuildRobotWithProgram("r")
+	assert.Equal(t, 6, robot.TotalDistance());
 }
 
 func TestRobotWithTwoStepSimplePrograms(t *testing.T) {
