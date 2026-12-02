@@ -25,9 +25,22 @@ func BuildRobotWithProgram(program string) Robot {
 }
 
 func (this Robot) TotalDistance() int {
+	position := 0
+
 	distance := 0
 	for _, step := range this.program {
+		if(position > step) {
+			distance += (6 - position)
+		} 
+
 		distance += step
+
+		if(position < step) {
+			distance -= position
+		}
+
+		position = step
 	}
+
 	return distance
 }
