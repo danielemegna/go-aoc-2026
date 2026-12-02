@@ -41,6 +41,16 @@ func TestSolveFirstPartWithFile(t *testing.T) {
 	assert.Equal(t, 392977760, ThreeMostCommonIdsProduct(fileContent))
 }
 
+func TestSolveSecondPartWithProvidedExample(t *testing.T) {
+	var fileContent = simulateFileContent(PROVIDED_EXAMPLE_INPUT_LINES)
+	assert.Equal(t, 45*78*55, ThreeLeastCommonIdsProduct(fileContent))
+}
+
+func TestSolveSecondPartWithFile(t *testing.T) {
+	var fileContent = readFileContent()
+	assert.Equal(t, 93999312, ThreeLeastCommonIdsProduct(fileContent))
+}
+
 func simulateFileContent(inputLines []string) string {
 	return strings.Join(inputLines, "\n") + "\n"
 }
