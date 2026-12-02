@@ -31,3 +31,14 @@ func TestRobotWithTwoStepSimplePrograms(t *testing.T) {
 	robot = BuildRobotWithProgram("yv")
 	assert.Equal(t, 2 + 3, robot.TotalDistance());
 }
+
+func TestRobotWithProvidedExamplesPrograms(t *testing.T) {
+	robot := BuildRobotWithProgram("obbvb")
+	assert.Equal(t, 16, robot.TotalDistance());
+	robot = BuildRobotWithProgram("roygbv")
+	assert.Equal(t, 11, robot.TotalDistance());
+	robot = BuildRobotWithProgram("vbgyor")
+	assert.Equal(t, 30, robot.TotalDistance());
+	robot = BuildRobotWithProgram("vvvvvv")
+	assert.Equal(t, 35, robot.TotalDistance());
+}
