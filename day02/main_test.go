@@ -15,8 +15,7 @@ func TestSolveFirstPartWithProvidedExample(t *testing.T) {
 }
 
 func TestSolveFirstPartWithFile(t *testing.T) {
-	t.Skip("WIP")
-	assert.Equal(t, -1, RobotTravelDistanceWith(readFileContent()))
+	assert.Equal(t, 3577, RobotTravelDistanceWith(readFileContent()))
 }
 
 func simulateFileContent(inputLine string) string {
@@ -24,7 +23,7 @@ func simulateFileContent(inputLine string) string {
 }
 
 func readFileContent() string {
-	var fileBytes, err = os.ReadFile("input.txt")
+	fileBytes, err := os.ReadFile("input.txt")
 	if err != nil {
 		panic("Cannot find input.txt file to solve with file")
 	}
