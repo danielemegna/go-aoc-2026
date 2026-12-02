@@ -10,12 +10,17 @@ import (
 var PROVIDED_EXAMPLE_INPUT = "obbvb"
 
 func TestSolveFirstPartWithProvidedExample(t *testing.T) {
-	assert.Equal(t, 16, RobotTravelDistanceWith(PROVIDED_EXAMPLE_INPUT))
+	fileContent := simulateFileContent(PROVIDED_EXAMPLE_INPUT)
+	assert.Equal(t, 16, RobotTravelDistanceWith(fileContent))
 }
 
 func TestSolveFirstPartWithFile(t *testing.T) {
 	t.Skip("WIP")
 	assert.Equal(t, -1, RobotTravelDistanceWith(readFileContent()))
+}
+
+func simulateFileContent(inputLine string) string {
+	return inputLine + "\n"
 }
 
 func readFileContent() string {
