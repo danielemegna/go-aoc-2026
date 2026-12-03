@@ -1,8 +1,6 @@
 package day02
 
 import (
-	"strings"
-
 	"github.com/samber/lo"
 )
 
@@ -11,25 +9,16 @@ type Robot struct {
 }
 
 func BuildRobotWithProgram(program string) Robot {
-	programAsInt := lo.Map(strings.Split(program, ""), func(step string, _ int) int {
-		switch step {
-			case "o": return 1
-			case "y": return 2
-			case "g": return 3
-			case "b": return 4
-			case "v": return 5
-			default: return 0
-		}
-	})
+	programAsInt := stringProgramToIntArray(program)
 	return Robot{programAsInt}
 }
 
 func (this Robot) TotalDistance() int {
 	position := 0
 	distance := 0
-	for _, step := range this.program {
-		distance += distanceToReach(position, step)
-		position = step
+	for _, programStep := range this.program {
+		distance += distanceToReach(position, programStep)
+		position = programStep
 	}
 
 	return distance
@@ -41,4 +30,21 @@ func distanceToReach(from int, to int) int {
 	}
 
 	return (6 - from) + to
+}
+
+func stringProgramToIntArray(program string) []int {
+	return lo.Map([]rune(program), func(programStep rune, _ int) int {
+		return colorToInt(programStep)
+	})
+}
+
+func colorToInt(r rune) int {
+	return map[rune]int{
+		'r': 0,
+		'o': 1,
+		'y': 2,
+		'g': 3,
+		'b': 4,
+		'v': 5,
+	}[r]
 }
