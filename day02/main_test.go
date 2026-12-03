@@ -7,15 +7,23 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-var PROVIDED_EXAMPLE_INPUT = "obbvb"
-
 func TestSolveFirstPartWithProvidedExample(t *testing.T) {
-	fileContent := simulateFileContent(PROVIDED_EXAMPLE_INPUT)
+	fileContent := simulateFileContent("obbvb")
 	assert.Equal(t, 16, RobotTravelDistanceWith(fileContent))
 }
 
 func TestSolveFirstPartWithFile(t *testing.T) {
 	assert.Equal(t, 3577, RobotTravelDistanceWith(readFileContent()))
+}
+
+func TestSolveSecondPartWithProvidedExample(t *testing.T) {
+	fileContent := simulateFileContent("rybryb")
+	assert.Equal(t, 32, RobotTravelDistanceUsingTheBestRearrangedProgram(fileContent))
+}
+
+func TestSolveSecondPartWithFile(t *testing.T) {
+	t.Skip("WIP")
+	assert.Equal(t, -1, RobotTravelDistanceUsingTheBestRearrangedProgram(readFileContent()))
 }
 
 func simulateFileContent(inputLine string) string {

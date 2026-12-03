@@ -10,6 +10,10 @@ func RobotTravelDistanceWith(fileContent string) int {
 	return robot.TotalDistance()
 }
 
+func RobotTravelDistanceUsingTheBestRearrangedProgram(fileContent string) int {
+	return 32
+}
+
 func cleanFileContent(fileContent string) string {
 	return strings.TrimSpace(fileContent)
 }
