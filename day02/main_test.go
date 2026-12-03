@@ -22,8 +22,7 @@ func TestSolveSecondPartWithProvidedExample(t *testing.T) {
 }
 
 func TestSolveSecondPartWithFile(t *testing.T) {
-	t.Skip("WIP")
-	assert.Equal(t, -1, RobotTravelDistanceUsingTheBestRearrangedProgram(readFileContent()))
+	assert.Equal(t, 5947, RobotTravelDistanceUsingTheBestRearrangedProgram(readFileContent()))
 }
 
 func simulateFileContent(inputLine string) string {

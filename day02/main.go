@@ -11,7 +11,11 @@ func RobotTravelDistanceWith(fileContent string) int {
 }
 
 func RobotTravelDistanceUsingTheBestRearrangedProgram(fileContent string) int {
-	return 32
+	robotProgram := cleanFileContent(fileContent)
+	robot := BuildRobotWithProgram(robotProgram)
+	bestRearrangedProgram := robot.BestRearrangedProgram()
+	robotWithBestRearrangedProgram := BuildRobotWithProgram(bestRearrangedProgram)
+	return robotWithBestRearrangedProgram.TotalDistance()
 }
 
 func cleanFileContent(fileContent string) string {
