@@ -43,3 +43,21 @@ func TestDistanceWithProvidedExamplesPrograms(t *testing.T) {
 	robot = BuildRobotWithProgram("vvvvvv")
 	assert.Equal(t, 35, robot.TotalDistance())
 }
+
+func TestBestRearrangedProgram(t *testing.T) {
+	actual := BuildRobotWithProgram("rybryb").BestRearrangedProgram()
+	assert.Equal(t, "rrbbyy", actual)
+	assert.Equal(t, 32, BuildRobotWithProgram(actual).TotalDistance())
+
+	actual = BuildRobotWithProgram("vrvbvg").BestRearrangedProgram()
+	assert.Equal(t, "rvvvbg", actual)
+	assert.Equal(t, 33, BuildRobotWithProgram(actual).TotalDistance())
+
+	actual = BuildRobotWithProgram("groovyyoyo").BestRearrangedProgram()
+	assert.Equal(t, "rvgyyyoooo", actual)
+	assert.Equal(t, 55, BuildRobotWithProgram(actual).TotalDistance())
+
+	actual = BuildRobotWithProgram("roygbvroygbvroygbv").BestRearrangedProgram()
+	assert.Equal(t, "rrrvvvbbbgggyyyooo", actual)
+	assert.Equal(t, 103, BuildRobotWithProgram(actual).TotalDistance())
+}
