@@ -6,5 +6,6 @@ func CountTreeSquares(fileContent string) int {
 }
 
 func CountTreeSquaresIncludingRotated(fileContent string) int {
-	return 5
+	treeMap := BuildTreeMap(fileContent)
+	return treeMap.TreeSquaresCountIncludingRotated()
 }

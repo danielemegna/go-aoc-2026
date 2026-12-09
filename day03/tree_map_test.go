@@ -133,7 +133,6 @@ func TestCountTreeSquaresIncludingRotatedInMap_SingleSquare(t *testing.T) {
 }
 
 func TestCountTreeSquaresIncludingRotatedInMap_SixSquares(t *testing.T) {
-	t.Skip("WIP")
 	testCases := [][]string{
 		{
 			"#..#..#",
@@ -163,7 +162,6 @@ func TestCountTreeSquaresIncludingRotatedInMap_SixSquares(t *testing.T) {
 }
 
 func TestCountTreeSquaresIncludingRotatedInMap_FiveSquares(t *testing.T) {
-	t.Skip("WIP")
 	treeMap := BuildTreeMap(simulateFileContent([]string{
 		"#.###",
 		".##.#",
@@ -175,7 +173,6 @@ func TestCountTreeSquaresIncludingRotatedInMap_FiveSquares(t *testing.T) {
 }
 
 func TestCountTreeSquaresIncludingRotatedInMap_LotOfSquares(t *testing.T) {
-	t.Skip("WIP")
 	treeMap := BuildTreeMap(simulateFileContent([]string{
 		"#######",
 		"#######",

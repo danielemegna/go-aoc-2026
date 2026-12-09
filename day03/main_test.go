@@ -43,7 +43,6 @@ func TestSolveSecondPartWithProvidedExamples(t *testing.T) {
 		".#.#.",
 		".##.#",
 	})))
-	t.Skip("WIP")
 	assert.Equal(t, 6, CountTreeSquaresIncludingRotated(simulateFileContent([]string{
 		"..#....",
 		"....#..",
@@ -65,8 +64,7 @@ func TestSolveSecondPartWithProvidedExamples(t *testing.T) {
 }
 
 func TestSolveSecondPartWithFile(t *testing.T) {
-	t.Skip("WIP")
-	assert.Equal(t, 322, CountTreeSquaresIncludingRotated(readFileContent()))
+	assert.Equal(t, 1281, CountTreeSquaresIncludingRotated(readFileContent()))
 }
 
 func simulateFileContent(inputLines []string) string {
