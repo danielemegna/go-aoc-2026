@@ -33,14 +33,12 @@ var THIRTY_SQUARES_EXAMPLE_INPUT_LINES = []string{
 
 func TestSolveFirstPartWithProvidedExamples(t *testing.T) {
 	assert.Equal(t, 2, CountTreeSquares(simulateFileContent(TWO_SQUARES_EXAMPLE_INPUT_LINES)))
-	t.Skip("WIP")
 	assert.Equal(t, 5, CountTreeSquares(simulateFileContent(FIVE_SQUARES_EXAMPLE_INPUT_LINES)))
 	assert.Equal(t, 30, CountTreeSquares(simulateFileContent(THIRTY_SQUARES_EXAMPLE_INPUT_LINES)))
 }
 
 func TestSolveFirstPartWithFile(t *testing.T) {
-	t.Skip("WIP")
-	assert.Equal(t, -1, CountTreeSquares(readFileContent()))
+	assert.Equal(t, 322, CountTreeSquares(readFileContent()))
 }
 
 func simulateFileContent(inputLines []string) string {
