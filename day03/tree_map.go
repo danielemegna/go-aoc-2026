@@ -13,6 +13,7 @@ func (m TreeMap) TreeSquaresCount() int {
 	squaresCounter := 0
 	for y := 0; y < height-1; y++ {
 		for x := 0; x < width-1; x++ {
+
 			if !m.IsThereATree(x, y) {
 				continue
 			}
@@ -22,18 +23,14 @@ func (m TreeMap) TreeSquaresCount() int {
 					continue
 				}
 
-				for y2 := y + 1; y2 < height; y2++ {
-					if !m.IsThereATree(x2, y2) {
-						continue
-					}
+				squareSize := x2 - x
+				y2 := y + squareSize
+				if y2 >= height {
+					continue
+				}
 
-					if y2-y != x2-x {
-						continue
-					}
-
-					if m.IsThereATree(x, y2) {
-						squaresCounter++
-					}
+				if m.IsThereATree(x2, y2) && m.IsThereATree(x, y2) {
+					squaresCounter++
 				}
 			}
 		}
