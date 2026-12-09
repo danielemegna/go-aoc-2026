@@ -40,6 +40,10 @@ func (m TreeMap) TreeSquaresCount() int {
 	return squaresCounter
 }
 
+func (m TreeMap) TreeSquaresCountIncludingRotated() int {
+	return 1
+}
+
 func (t TreeMap) IsThereATree(x int, y int) bool { return t[y][x] }
 
 func BuildTreeMap(input string) TreeMap {
