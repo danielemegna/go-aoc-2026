@@ -6,7 +6,13 @@ import (
 )
 
 func TestBuildTreeMapReturnsATwoDimensionalSliceOfBooleans(t *testing.T) {
-	fileContent := simulateFileContent(TWO_SQUARES_EXAMPLE_INPUT_LINES)
+	fileContent := simulateFileContent([]string{
+		".##..",
+		".#..#",
+		".....",
+		".....",
+		"..##.",
+	})
 
 	treeMap := BuildTreeMap(fileContent)
 
@@ -45,7 +51,13 @@ func TestCountTreeSquaresInMap_SingleSquare(t *testing.T) {
 }
 
 func TestCountTreeSquaresInMap_TwoSquares(t *testing.T) {
-	treeMap := BuildTreeMap(simulateFileContent(TWO_SQUARES_EXAMPLE_INPUT_LINES))
+	treeMap := BuildTreeMap(simulateFileContent([]string{
+		".##..",
+		".##.#",
+		".....",
+		"#.##.",
+		"..##.",
+	}))
 	assert.Equal(t, 2, treeMap.TreeSquaresCount())
 
 	treeMap = BuildTreeMap(simulateFileContent([]string{
@@ -59,11 +71,23 @@ func TestCountTreeSquaresInMap_TwoSquares(t *testing.T) {
 }
 
 func TestCountTreeSquaresInMap_FiveSquares(t *testing.T) {
-	treeMap := BuildTreeMap(simulateFileContent(FIVE_SQUARES_EXAMPLE_INPUT_LINES))
+	treeMap := BuildTreeMap(simulateFileContent([]string{
+		"#.#.#",
+		".....",
+		"#.#.#",
+		".....",
+		"#.#.#",
+	}))
 	assert.Equal(t, 5, treeMap.TreeSquaresCount())
 }
 
 func TestCountTreeSquaresInMap_ThirtySquares(t *testing.T) {
-	treeMap := BuildTreeMap(simulateFileContent(THIRTY_SQUARES_EXAMPLE_INPUT_LINES))
+	treeMap := BuildTreeMap(simulateFileContent([]string{
+		"#####",
+		"#####",
+		"#####",
+		"#####",
+		"#####",
+	}))
 	assert.Equal(t, 30, treeMap.TreeSquaresCount())
 }

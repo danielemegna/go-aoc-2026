@@ -7,38 +7,66 @@ import (
 	"testing"
 )
 
-var TWO_SQUARES_EXAMPLE_INPUT_LINES = []string{
-	".##..",
-	".##.#",
-	".....",
-	"#.##.",
-	"..##.",
-}
-
-var FIVE_SQUARES_EXAMPLE_INPUT_LINES = []string{
-	"#.#.#",
-	".....",
-	"#.#.#",
-	".....",
-	"#.#.#",
-}
-
-var THIRTY_SQUARES_EXAMPLE_INPUT_LINES = []string{
-	"#####",
-	"#####",
-	"#####",
-	"#####",
-	"#####",
-}
-
 func TestSolveFirstPartWithProvidedExamples(t *testing.T) {
-	assert.Equal(t, 2, CountTreeSquares(simulateFileContent(TWO_SQUARES_EXAMPLE_INPUT_LINES)))
-	assert.Equal(t, 5, CountTreeSquares(simulateFileContent(FIVE_SQUARES_EXAMPLE_INPUT_LINES)))
-	assert.Equal(t, 30, CountTreeSquares(simulateFileContent(THIRTY_SQUARES_EXAMPLE_INPUT_LINES)))
+	assert.Equal(t, 2, CountTreeSquares(simulateFileContent([]string{
+		".##..",
+		".##.#",
+		".....",
+		"#.##.",
+		"..##.",
+	})))
+	assert.Equal(t, 5, CountTreeSquares(simulateFileContent([]string{
+		"#.#.#",
+		".....",
+		"#.#.#",
+		".....",
+		"#.#.#",
+	})))
+	assert.Equal(t, 30, CountTreeSquares(simulateFileContent([]string{
+		"#####",
+		"#####",
+		"#####",
+		"#####",
+		"#####",
+	})))
 }
 
 func TestSolveFirstPartWithFile(t *testing.T) {
 	assert.Equal(t, 322, CountTreeSquares(readFileContent()))
+}
+
+func TestSolveSecondPartWithProvidedExamples(t *testing.T) {
+	assert.Equal(t, 5, CountTreeSquaresIncludingRotated(simulateFileContent([]string{
+		"#.###",
+		".##.#",
+		"##.##",
+		".#.#.",
+		".##.#",
+	})))
+	t.Skip("WIP")
+	assert.Equal(t, 6, CountTreeSquaresIncludingRotated(simulateFileContent([]string{
+		"..#....",
+		"....#..",
+		".#....#",
+		"...#...",
+		"#....#.",
+		"..#....",
+		"....#..",
+	})))
+	assert.Equal(t, 196, CountTreeSquaresIncludingRotated(simulateFileContent([]string{
+		"#######",
+		"#######",
+		"#######",
+		"#######",
+		"#######",
+		"#######",
+		"#######",
+	})))
+}
+
+func TestSolveSecondPartWithFile(t *testing.T) {
+	t.Skip("WIP")
+	assert.Equal(t, 322, CountTreeSquaresIncludingRotated(readFileContent()))
 }
 
 func simulateFileContent(inputLines []string) string {
