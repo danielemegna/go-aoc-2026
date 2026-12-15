@@ -34,3 +34,49 @@ func TestThreeInstructionRequiredToPrintWithoutUnknown(t *testing.T) {
 		})
 	}
 }
+
+func TestSingleInstructionRequiredToPrintWithUnknown(t *testing.T) {
+	testCases := []Barcode{
+		{Red, Unknown},
+		{Violet, Unknown, Violet},
+		{Blue, Unknown, Blue, Unknown, Blue, Blue},
+	}
+
+	for index, testCase := range testCases {
+		t.Run("Test case #"+strconv.Itoa(index+1), func(t *testing.T) {
+			assert.Equal(t, 1, CalculateRequiredInstructionsToPrint(testCase))
+		})
+	}
+}
+
+func TestTwoInstructionRequiredToPrintWithUnknown(t *testing.T) {
+	testCases := []Barcode{
+		{Orange, Unknown, Unknown, Violet},
+	}
+
+	for index, testCase := range testCases {
+		t.Run("Test case #"+strconv.Itoa(index+1), func(t *testing.T) {
+			assert.Equal(t, 2, CalculateRequiredInstructionsToPrint(testCase))
+		})
+	}
+}
+
+func TestSomeInstructionRequiredToPrintWithUnknown(t *testing.T) {
+	t.Skip("WIP")
+	testCases := []struct{
+		barcode Barcode
+		expected int
+	}{
+		{barcode: Barcode{Unknown, Red, Violet}, expected: 2},
+		{barcode: Barcode{Unknown, Unknown, Blue, Green, Unknown, Violet, Unknown, Unknown}, expected: 4},
+		{barcode: Barcode{Orange, Unknown, Unknown, Violet, Unknown, Unknown, Unknown, Yellow}, expected: 5},
+		{barcode: Barcode{Unknown, Unknown, Red, Unknown, Unknown, Unknown, Unknown, Unknown}, expected: 1},
+		{barcode: Barcode{Unknown, Unknown, Unknown}, expected: 1},
+	}
+
+	for index, testCase := range testCases {
+		t.Run("Test case #"+strconv.Itoa(index+1), func(t *testing.T) {
+			assert.Equal(t, testCase.expected, CalculateRequiredInstructionsToPrint(testCase.barcode))
+		})
+	}
+}

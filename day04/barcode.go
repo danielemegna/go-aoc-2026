@@ -1,5 +1,7 @@
 package day04
 
+import "slices"
+
 type Barcode []Color
 
 type Color int
@@ -18,7 +20,9 @@ func CalculateRequiredInstructionsToPrint(b Barcode) int {
 	requiredInstructions := 1
 	reuseIndex := 0
 	for i := 1; i < len(b); i++ {
-		if(b[i] == b[reuseIndex]) {
+		currentColor := b[i]
+		reusedColor := b[reuseIndex]
+		if currentColor == reusedColor || currentColor == Unknown || reusedColor == Unknown {
 			reuseIndex++
 			continue
 		}
@@ -28,4 +32,24 @@ func CalculateRequiredInstructionsToPrint(b Barcode) int {
 	}
 
 	return requiredInstructions
+}
+
+func (b Barcode) firstKnownColorIndex() int {
+	for i, color := range b {
+		if color != Unknown {
+			return i
+		}
+	}
+
+	return -1
+}
+
+func (b Barcode) lastKnownColorIndex() int {
+	for i, color := range slices.Backward(b) {
+		if color != Unknown {
+			return i
+		}
+	}
+
+	return -1
 }
