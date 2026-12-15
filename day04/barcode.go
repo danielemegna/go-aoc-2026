@@ -15,5 +15,17 @@ const (
 )
 
 func CalculateRequiredInstructionsToPrint(b Barcode) int {
-	return 1
+	requiredInstructions := 1
+	reuseIndex := 0
+	for i := 1; i < len(b); i++ {
+		if(b[i] == b[reuseIndex]) {
+			reuseIndex++
+			continue
+		}
+
+		reuseIndex = 0
+		requiredInstructions++
+	}
+
+	return requiredInstructions
 }
