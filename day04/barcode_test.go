@@ -62,7 +62,6 @@ func TestTwoInstructionRequiredToPrintWithUnknown(t *testing.T) {
 }
 
 func TestSomeInstructionRequiredToPrintWithUnknown(t *testing.T) {
-	t.Skip("WIP")
 	testCases := []struct{
 		barcode Barcode
 		expected int

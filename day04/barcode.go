@@ -16,22 +16,40 @@ const (
 	Unknown
 )
 
-func CalculateRequiredInstructionsToPrint(b Barcode) int {
-	requiredInstructions := 1
-	reuseIndex := 0
+func CalculateRequiredInstructionsToPrint(source Barcode) int {
+	b := source.PadUnknown()
+	if len(b) == 0 {
+		return 1
+	}
+
+	stamp := []Color{b[0]}
+	stampLength := 1
+
 	for i := 1; i < len(b); i++ {
-		currentColor := b[i]
-		reusedColor := b[reuseIndex]
-		if currentColor == reusedColor || currentColor == Unknown || reusedColor == Unknown {
-			reuseIndex++
+		if b[i] == stamp[i % stampLength] {
 			continue
 		}
 
-		reuseIndex = 0
-		requiredInstructions++
+		if b[i] == Unknown {
+			continue
+		}
+
+		stamp = append(stamp, b[i])
+		stampLength++
+		i = 1
 	}
 
-	return requiredInstructions
+	return len(stamp)
+}
+
+func (b Barcode) PadUnknown() Barcode {
+	start := b.firstKnownColorIndex()
+	if start == -1 {
+		return Barcode{}
+	}
+
+	end := b.lastKnownColorIndex()
+	return b[start : end+1]
 }
 
 func (b Barcode) firstKnownColorIndex() int {
