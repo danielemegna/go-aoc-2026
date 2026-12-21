@@ -16,6 +16,18 @@ const (
 	Unknown
 )
 
+func ColorFrom(r rune) Color {
+	switch r {
+		case 'r' : return Red
+		case 'o' : return Orange
+		case 'y' : return Yellow
+		case 'g' : return Green
+		case 'b' : return Blue
+		case 'v' : return Violet
+		default: return Unknown
+	}
+}
+
 func CalculateRequiredInstructionsToPrint(source Barcode) int {
 	b := source.PadUnknown()
 	if len(b) == 0 {
