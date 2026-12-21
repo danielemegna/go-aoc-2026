@@ -62,12 +62,13 @@ func TestTwoInstructionRequiredToPrintWithUnknown(t *testing.T) {
 }
 
 func TestSomeInstructionRequiredToPrintWithUnknown(t *testing.T) {
-	testCases := []struct{
-		barcode Barcode
+	testCases := []struct {
+		barcode  Barcode
 		expected int
 	}{
 		{barcode: Barcode{Unknown, Red, Violet}, expected: 2},
-		{barcode: Barcode{Unknown, Unknown, Blue, Green, Unknown, Violet, Unknown, Unknown}, expected: 4},
+		{barcode: Barcode{Blue, Green, Unknown, Violet}, expected: 4}, // TODO fix this
+		{barcode: Barcode{Unknown, Unknown, Blue, Green, Unknown, Violet, Unknown, Unknown}, expected: 4}, // TODO fix this
 		{barcode: Barcode{Orange, Unknown, Unknown, Violet, Unknown, Unknown, Unknown, Yellow}, expected: 5},
 		{barcode: Barcode{Unknown, Unknown, Red, Unknown, Unknown, Unknown, Unknown, Unknown}, expected: 1},
 		{barcode: Barcode{Unknown, Unknown, Unknown}, expected: 1},
@@ -78,4 +79,9 @@ func TestSomeInstructionRequiredToPrintWithUnknown(t *testing.T) {
 			assert.Equal(t, testCase.expected, CalculateRequiredInstructionsToPrint(testCase.barcode))
 		})
 	}
+}
+
+func TestSpecialCaseThatNeverFind(t *testing.T) {
+	barcode := Barcode{Green, Unknown, Orange, Unknown, Blue, Green, Red}
+	assert.Equal(t, 5, CalculateRequiredInstructionsToPrint(barcode))
 }

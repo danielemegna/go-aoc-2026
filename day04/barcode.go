@@ -34,20 +34,26 @@ func CalculateRequiredInstructionsToPrint(source Barcode) int {
 		return 1
 	}
 
-	stamp := []Color{b[0]}
-	stampLength := 1
+	baseStamp := []Color{b[0]}
+	stamp := slices.Clone(baseStamp)
 
 	for i := 1; i < len(b); i++ {
-		if b[i] == stamp[i % stampLength] {
-			continue
-		}
-
 		if b[i] == Unknown {
 			continue
 		}
 
-		stamp = append(stamp, b[i])
-		stampLength++
+		stampIndex := i % len(stamp)
+		if(stamp[stampIndex] == Unknown) {
+			stamp[stampIndex] = b[i]
+			continue;
+		}
+
+		if b[i] == stamp[stampIndex] {
+			continue
+		}
+
+		baseStamp = append(baseStamp, Unknown)
+		stamp = slices.Clone(baseStamp)
 		i = 1
 	}
 
